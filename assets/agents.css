@@ -41,3 +41,14 @@
   .ag-bar, .ag-hud .ag-n, .ag-hud .ag-tour { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { #ag-layer, .ag-hud { display: none; }  }
+
+/* Contrast pass: the sky is busier now, so selection boxes, guides and tags get an outline and brighter colours */
+.ag-box { border: 1.5px solid #3866F1; background: rgba(56, 102, 241, .10); box-shadow: 0 0 0 1px rgba(255,255,255,.55); }
+.ag-box.ph { background: rgba(150, 160, 185, .5); }
+.ag-box b, .ag-tag { box-shadow: 0 0 0 1px rgba(5, 10, 28, .45); }
+.ag-guide { background: rgba(56, 102, 241, .8); box-shadow: 0 0 0 .5px rgba(255,255,255,.5); }
+html[data-theme="dark"] .ag-box { border-color: #9db8ff; background: rgba(120, 160, 255, .12); box-shadow: 0 0 0 1px rgba(5,10,28,.75); }
+html[data-theme="dark"] .ag-box i { border-color: #9db8ff; }
+html[data-theme="dark"] .ag-guide { background: rgba(157, 184, 255, .8); box-shadow: 0 0 0 .5px rgba(5,10,28,.7); }
+html[data-theme="dark"] .ag-hud { background: rgba(6, 10, 26, .94); }
+html:not([data-theme="dark"]) .ag-hud { background: rgba(8, 16, 44, .92); }

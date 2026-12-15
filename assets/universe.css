@@ -1,6 +1,6 @@
 /* Universe: a starfield, nebulae, a planet with a red moon and shooting stars behind the whole page. */
 #universe { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: block; opacity: 0; transition: opacity 1.8s ease .3s; }
-html.scene-on #universe { opacity: .55; }
+html.scene-on #universe { opacity: 1; }
 /* let the stars show through the hero backdrops */
 .hx .l-light { background: linear-gradient(180deg, rgba(246,248,255,.80) 0%, rgba(228,235,251,.72) 100%); }
 .hx .l-blue { background: linear-gradient(160deg, rgba(47,102,232,.82) 0%, rgba(1,59,154,.88) 100%); }
@@ -8,4 +8,13 @@ html.scene-on #universe { opacity: .55; }
 @media (prefers-reduced-motion: reduce) { #universe { transition: none; } }
 
 /* the particle scene stays as a quiet background */
-html.scene-on canvas#scene { opacity: .3; }
+html.scene-on canvas#scene { opacity: .2; }
+
+/* Light theme: the hero keeps white text on blue or dark, so those backdrops must be solid and extend further down */
+html:not([data-theme="dark"]) .hx .l-blue { background: linear-gradient(160deg, #2f66e8 0%, #013b9a 100%); }
+html:not([data-theme="dark"]) .hx .l-dark { background: radial-gradient(80% 70% at 50% 40%, #0b1b4d 0%, #050a1c 70%); }
+html:not([data-theme="dark"]) .hx[data-bd="blue"] .hx-bg, html:not([data-theme="dark"]) .hx[data-bd="dark"] .hx-bg { -webkit-mask-image: linear-gradient(#000 0%, #000 86%, transparent 100%); mask-image: linear-gradient(#000 0%, #000 86%, transparent 100%); }
+/* Light theme text: slightly darker secondary text and accents so they hold on a bright sky */
+html:not([data-theme="dark"]) { --muted: #3d465c; }
+html:not([data-theme="dark"]) .tile-num { color: #2147c0; }
+html:not([data-theme="dark"]) .idb-dates { color: #c4262a; }

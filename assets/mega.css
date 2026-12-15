@@ -1,0 +1,40 @@
+/* Mega immersion layer: floating objects, warp streaks, particle portrait, cursor with labels, marquees, aurora.
+   Everything here is decoration. It is switched off by the Immersion button and by prefers-reduced-motion. */
+
+/* ---------- Warp streaks ---------- */
+#mg-warp { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; mix-blend-mode: screen; opacity: 0; transition: opacity 300ms ease; }
+html:not([data-theme="dark"]) #mg-warp { mix-blend-mode: multiply; }
+
+/* ---------- Particle portrait ---------- */
+.mg-pp { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+.hx-fig.mg-forming .hx-photo { opacity: 0; }
+.hx-fig .hx-photo { transition: opacity 900ms ease; }
+
+/* ---------- Calls to action: a light sweep, nothing else ---------- */
+.btn-grad, .hx-solid { overflow: hidden; }
+.btn-grad::after, .hx-solid::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.28), transparent); transform: skewX(-18deg); transition: left 600ms var(--ease-out, ease); pointer-events: none; }
+.hx-solid { position: relative; }
+@media (hover: hover) { .btn-grad:hover::after, .hx-solid:hover::after { left: 120%; } }
+
+/* ---------- Contact aurora ---------- */
+.page[data-page="contact"] { position: relative; isolation: isolate; }
+.page[data-page="contact"]::before { content: ""; position: absolute; inset: -10% -10% 0; z-index: -1; pointer-events: none; background: radial-gradient(40% 36% at 22% 30%, rgba(56,102,241,.34), transparent 70%), radial-gradient(34% 30% at 78% 24%, rgba(229,56,59,.18), transparent 70%), radial-gradient(44% 40% at 60% 80%, rgba(139,92,246,.24), transparent 70%); filter: blur(30px); animation: mg-aurora 18s ease-in-out infinite alternate; }
+@keyframes mg-aurora { from { transform: translate3d(-3%, -2%, 0) scale(1); } to { transform: translate3d(4%, 3%, 0) scale(1.12); } }
+
+/* ---------- Immersion switch ---------- */
+.mg-toggle { position: fixed; right: 18px; bottom: 76px; z-index: 60; }
+.mg-toggle[aria-pressed="true"] { color: #fff; background: #3866f1; border-color: #3866f1; }
+.mg-toggle svg { width: 18px; height: 18px; }
+
+/* Calm mode and reduced motion: all of the above disappears */
+html.mg-calm #mg-warp, html.mg-calm .mg-pp { display: none !important; }
+html.mg-calm .page[data-page="contact"]::before { animation: none; }
+@media (prefers-reduced-motion: reduce) { #mg-warp, .mg-pp { display: none !important; } .page[data-page="contact"]::before { animation: none; } }
+@media (max-width: 760px) { .mg-toggle { bottom: 84px; } }
+
+/* ---------- Sky section ---------- */
+#sky { position: relative; min-height: 86vh; display: grid; place-items: center; text-align: center; padding: 120px 0; content-visibility: visible; }
+#sky .sky-in { max-width: 640px; margin: 0 auto; display: grid; justify-items: center; gap: 18px; }
+#sky .h-lg { max-width: 620px; }
+#sky .sky-hint { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+#sky .btn { margin-top: 10px; }

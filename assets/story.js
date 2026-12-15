@@ -37,7 +37,7 @@
   chapters.forEach((c, i) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'sr-dot';
     b.innerHTML = '<span>' + c.label + '</span><i></i>';
-    b.addEventListener('click', () => c.el.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' }));
+    b.addEventListener('click', () => { const top = () => c.el.getBoundingClientRect().top + scrollY - 70; if (window.__glide) window.__glide(top, reduce.matches ? 'auto' : 'smooth'); else c.el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     rail.appendChild(b); c.btn = b;
   });
   document.body.appendChild(rail);
@@ -75,8 +75,16 @@
       const np = clamp((vh - r.top) / (vh + r.height));              // across the whole pass, for the numeral
       if (c.n) { c.n.style.setProperty('--np', np.toFixed(3)); c.n.style.setProperty('--no', (Math.sin(Math.PI * clamp(np * 1.15)) * .95).toFixed(3)); }
       if (c.el.id === 'work' || !wide.matches) { c.wrap.style.removeProperty('transform'); c.wrap.style.removeProperty('opacity'); return; }
-      if (ent >= .999) { c.wrap.style.removeProperty('transform'); c.wrap.style.removeProperty('opacity'); }
-      else { c.wrap.style.transform = 'translateY(' + ((1 - ent) * 70).toFixed(1) + 'px) scale(' + (.93 + ent * .07).toFixed(4) + ')'; c.wrap.style.opacity = (.12 + ent * .88).toFixed(3); }
+      const ease = x => x * x * (3 - 2 * x);
+      const e1 = ease(clamp((vh - r.top) / (vh * .8)));                          // coming in: long, eased
+      const out = ease(clamp((r.bottom - vh * .1) / (vh * .5)));                  // leaving: fades over the last half screen
+      const k = Math.min(e1, out);
+      if (k >= .999) { c.wrap.style.removeProperty('transform'); c.wrap.style.removeProperty('opacity'); }
+      else {
+        const dir = e1 < out ? 1 : -.5;
+        c.wrap.style.transform = 'translateY(' + ((1 - k) * 46 * dir).toFixed(1) + 'px) scale(' + (.965 + k * .035).toFixed(4) + ')';
+        c.wrap.style.opacity = (.04 + k * .96).toFixed(3);
+      }
     });
   };
   const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };

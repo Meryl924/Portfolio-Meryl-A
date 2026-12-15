@@ -141,7 +141,7 @@ if (/\.github\.io$/.test(location.hostname)) location.replace('https://portfolio
   /* ---------- Page transitions (View Transitions API, ignored where unsupported) ---------- */
   .nav { view-transition-name: site-nav; }
   .scroll-bar { view-transition-name: site-progress; }
-  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 420ms; animation-timing-function: var(--ease-out); }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 320ms; animation-timing-function: var(--ease-out); }
   ::view-transition-old(root) { animation-name: vt-out; }
   ::view-transition-new(root) { animation-name: vt-in; }
   @keyframes vt-out { to { opacity: 0; transform: translateY(-10px); } }
@@ -179,6 +179,20 @@ if (/\.github\.io$/.test(location.hostname)) location.replace('https://portfolio
   @keyframes nf-bob { 50% { transform: translateY(-10px); } }
   @media (max-width: 760px) { .nf { padding-top: 120px; } .nf-grid { grid-template-columns: 1fr; gap: 24px; } .nf-art { order: -1; } .nf-art img { width: 200px; } }
   @media (prefers-reduced-motion: reduce) { .nf-art img { animation: none; } }
+
+  /* ---------- Tools ---------- */
+  .tools-row { display: grid; grid-template-columns: 1fr 2.4fr; gap: 32px; padding: 28px 0 32px; border-top: 1px solid var(--line, #dfe6f6); align-items: start; }
+  .tools-row:last-child { border-bottom: 1px solid var(--line, #dfe6f6); }
+  .tools-cat h3 { font-size: 22px; font-weight: 500; line-height: 1.2; color: var(--ink); }
+  .tools-cat p { margin-top: 8px; font-size: 14px; color: var(--muted); max-width: 260px; }
+  .tools-list { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; padding-right: 64px; }
+  .tool { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line, #dfe6f6); }
+  .tool-ico { flex: none; width: 28px; height: 28px; border-radius: 6px; background: #fff; display: grid; place-items: center; overflow: hidden; }
+  .tool-ico img { width: 18px; height: 18px; object-fit: contain; }
+  .tool-ico.full img { width: 100%; height: 100%; object-fit: cover; }
+  .tool-name { font-size: 15px; font-weight: 500; color: var(--ink); }
+  @media (max-width: 1000px) { .tools-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .tools-row { grid-template-columns: 1fr; gap: 14px; } .tools-list { padding-right: 0; column-gap: 24px; } }
 
   /* ---------- Hero ---------- */
   .hero { position: relative; padding: 136px 0 24px; overflow: hidden; }
@@ -1112,8 +1126,9 @@ html[data-theme="dark"] .nav-eva::before { box-shadow: 0 0 0 3px #0c163a; }
 @media (prefers-reduced-motion: reduce) { .nav-eva .eva-face g, .nav-eva::before { animation: none; } .nav-eva:hover .eva-face { animation: none; } }
 </style>
 <link rel="stylesheet" href="assets/story.css">
-<link rel="stylesheet" href="assets/universe.css">
-<link rel="stylesheet" href="assets/agents.css">
+<link rel="stylesheet" href="assets/universe.css?v=20261216">
+<link rel="stylesheet" href="assets/agents.css?v=20261215">
+<link rel="stylesheet" href="assets/mega.css?v=20261215">
 <style id="mobile-fix">
 /* ---------- Mobile: no sideways scroll, a lighter Experience carousel, bigger tap targets (2026-11-14) ---------- */
 html, body { overflow-x: clip; }
@@ -1140,10 +1155,11 @@ html, body { overflow-x: clip; }
 @media (hover: none) and (pointer: coarse) { .hx-bdsw button { position: relative; } .hx-bdsw button::after { content: ""; position: absolute; inset: -9px -5px; } }
 /* long home page: sections far below the screen are not laid out or painted until they come close */
 @media (max-width: 760px) {
-  .page[data-page="home"] #work { content-visibility: auto; contain-intrinsic-size: auto 3200px; }
+  .page[data-page="home"] #work { content-visibility: auto; contain-intrinsic-size: auto 3305px; }
   .page[data-page="home"] #experience { content-visibility: auto; contain-intrinsic-size: auto 880px; }
   .page[data-page="home"] #services { content-visibility: auto; contain-intrinsic-size: auto 2000px; }
-  .page[data-page="home"] #faq { content-visibility: auto; contain-intrinsic-size: auto 990px; }
+  .page[data-page="home"] #tools { content-visibility: auto; contain-intrinsic-size: auto 1235px; }
+  .page[data-page="home"] #faq { content-visibility: auto; contain-intrinsic-size: auto 957px; }
 }
 </style>
 <style id="perf-lite-css">
@@ -1190,6 +1206,49 @@ html.perf-lite .hx-photo, html.perf-lite .hx-shadow { will-change: auto; }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
+<style id="ui-controls">
+/* Controls: one small radius for buttons and fields, a smaller one for tags, flat fills, no glow, no lift on hover */
+:root { --r-ctl: 8px; --r-tag: 6px; --btn-solid: #0b1f4f; --btn-solid-hover: #1a3a8a; }
+html[data-theme="dark"] { --btn-solid: #3866f1; --btn-solid-hover: #5c82f5; }
+
+.btn { border-radius: var(--r-ctl); height: 46px; padding: 0 22px; box-shadow: none; }
+.btn:active { transform: scale(.98); }
+.btn-grad { background: var(--btn-solid); color: #fff; box-shadow: none; }
+.btn-grad::before, .btn-white::before { display: none; }
+.btn-grad:hover { background: var(--btn-solid-hover); }
+.btn-white { box-shadow: none; }
+.btn-white:hover { background: #eef2ff; }
+.btn-ghost { background: transparent; box-shadow: none; border: 1px solid rgba(11,31,79,.28); color: var(--ink); }
+.btn-ghost:hover { background: rgba(11,31,79,.06); border-color: rgba(11,31,79,.5); }
+html[data-theme="dark"] .btn-ghost { background: transparent; border-color: rgba(255,255,255,.28); color: #fff; }
+html[data-theme="dark"] .btn-ghost:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.5); }
+.btn-grad:hover, .btn-ghost:hover, .btn-navy:hover, .btn-white:hover, .hx-btn:hover { transform: none; }
+.nav .btn { height: 40px; padding: 0 18px; }
+.pd-meta .btn { border-radius: var(--r-ctl); }
+
+/* Hero calls to action */
+.hx-btn { border-radius: var(--r-ctl); padding: 6px 6px 6px 18px; min-height: 48px; gap: 18px; }
+.hx-arr { width: 36px; height: 36px; border-radius: 5px; background: var(--btn-solid); }
+.hx-solid .hx-arr { background: rgba(255,255,255,.18); }
+.hx-ghost { background: transparent; }
+
+/* Navigation and icon buttons */
+.nav .wrap { border-radius: 14px; box-shadow: 0 8px 28px rgba(16,42,110,.14); }
+.nav-links a, .nav-links a.nav-eva, .mobile-menu a.nav-eva { border-radius: var(--r-ctl); }
+.nav-links a.nav-eva, .mobile-menu a.nav-eva { background: #3866f1; box-shadow: none; }
+.burger, .arrows button, .lang-btn, .theme-btn, .music-btn, .mo-x, .mo-play, .acc-icon, .next-proj .go { border-radius: var(--r-ctl); }
+.arrows button, .acc-icon { box-shadow: none; border: 1px solid var(--line); }
+.lang-menu { border-radius: 12px; }
+.lang-menu button { border-radius: var(--r-ctl); }
+
+/* Pills that act as buttons or tags */
+.wf, .ld-b, .foot-mail, .pcard-go { border-radius: var(--r-ctl); }
+.pcard-go i { border-radius: 5px; }
+.badge, .badge b, .exp-card .dates, .pd-credits .who, .stag, .mo-badge, .ev-pill, .ev-eps li, .ev-eps li span, .wf i { border-radius: var(--r-tag); }
+.stag { box-shadow: none; }
+input, select, textarea, .bd-ctrl button, .sp-track { border-radius: var(--r-ctl); }
+@media (max-width: 900px) { .exp-nav button { border-radius: var(--r-ctl); } }
+</style>
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
@@ -1216,6 +1275,7 @@ html.perf-lite .hx-photo, html.perf-lite .hx-shadow { will-change: auto; }
       <a href="#/motion">Motion</a>
       <a href="#/experience">Experience</a>
       <a href="#/services">Services</a>
+      <a href="#/tools">Tools</a>
       <a href="#/faq">FAQ</a>
       <a href="#/eva" class="nav-eva" aria-label="Eva"><svg class="eva-face" viewBox="0 0 44 48" aria-hidden="true"><g class="ef-ant"><path d="M25 14L28 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="28.5" cy="3.6" r="3" fill="#e5383b"/></g><path d="M10 17L13 6l4 8 4-9 3 9 4-7 2 10z" fill="currentColor"/><path d="M7 21a5 5 0 0 1 5-5h20a5 5 0 0 1 5 5v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" fill="currentColor"/><g class="ef-eyes"><ellipse cx="16.5" cy="26" rx="4" ry="4.6" fill="#fff"/><ellipse cx="27.5" cy="26" rx="4" ry="4.6" fill="#fff"/><circle class="ef-p" cx="16.8" cy="26.4" r="2" fill="#0b1f4f"/><circle class="ef-p" cx="27.8" cy="26.4" r="2" fill="#0b1f4f"/></g><path d="M19 33.2q3 2.2 6 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg><span>Eva</span></a>
     </nav>
@@ -1244,6 +1304,7 @@ html.perf-lite .hx-photo, html.perf-lite .hx-shadow { will-change: auto; }
   <a href="#/motion">Motion</a>
   <a href="#/experience">Experience</a>
   <a href="#/services">Services</a>
+      <a href="#/tools">Tools</a>
   <a href="#/faq">FAQ</a>
   <a href="#/eva" class="nav-eva" aria-label="Eva"><svg class="eva-face" viewBox="0 0 44 48" aria-hidden="true"><g class="ef-ant"><path d="M25 14L28 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="28.5" cy="3.6" r="3" fill="#e5383b"/></g><path d="M10 17L13 6l4 8 4-9 3 9 4-7 2 10z" fill="currentColor"/><path d="M7 21a5 5 0 0 1 5-5h20a5 5 0 0 1 5 5v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" fill="currentColor"/><g class="ef-eyes"><ellipse cx="16.5" cy="26" rx="4" ry="4.6" fill="#fff"/><ellipse cx="27.5" cy="26" rx="4" ry="4.6" fill="#fff"/><circle class="ef-p" cx="16.8" cy="26.4" r="2" fill="#0b1f4f"/><circle class="ef-p" cx="27.8" cy="26.4" r="2" fill="#0b1f4f"/></g><path d="M19 33.2q3 2.2 6 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg><span>Meet Eva</span></a>
   <a href="#/contact" class="btn btn-grad">Start a project</a>
@@ -1380,6 +1441,44 @@ html.perf-lite .hx-photo, html.perf-lite .hx-shadow { will-change: auto; }
           <p>Sites you can update yourself, without technical knowledge.</p>
           <ul class="tile-list" aria-label="Tools"><li>Figma</li><li>Framer</li><li>Spline 3D</li></ul>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tools -->
+  <section id="tools" aria-labelledby="tools-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow reveal">My tools</p>
+        <h2 class="h-lg grad-text reveal d1" id="tools-title" tabindex="-1">The Software I Work With</h2>
+      </div>
+      <div class="tools-row reveal">
+        <div class="tools-cat"><h3>Design and video</h3><p>Interfaces, brand identities, images and films.</p></div>
+        <ul class="tools-list" aria-label="Design and video"><li class="tool"><span class="tool-ico"><img src="assets/img/tools/figma.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="tool-name">Figma</span></li><li class="tool"><span class="tool-ico full"><img src="assets/img/tools/illustrator.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="tool-name">Adobe Illustrator</span></li><li class="tool"><span class="tool-ico full"><img src="assets/img/tools/photoshop.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="tool-name">Adobe Photoshop</span></li><li class="tool"><span class="tool-ico full"><img src="assets/img/tools/premiere.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="tool-name">Adobe Premiere Pro</span></li><li class="tool"><span class="tool-ico"><img src="assets/img/tools/canva.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="tool-name">Canva</span></li><li class="tool"><span class="tool-ico" style="background:#ffd02f"><img src="assets/img/tools/miro.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="tool-name">Miro</span></li><li class="tool"><span class="tool-ico"><img src="assets/img/tools/framer.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="tool-name">Framer</span></li><li class="tool"><span class="tool-ico full"><img src="assets/img/tools/spline.png" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="tool-name">Spline 3D</span></li></ul>
+      </div>
+      <div class="tools-row reveal">
+        <div class="tools-cat"><h3>3D</h3><p>Buildings, rooms and renders, from the model to the final image.</p></div>
+        <ul class="tools-list" aria-label="3D"><li class="tool"><span class="tool-ico full"><img src="assets/img/tools/blender.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="tool-name">Blender</span></li><li class="tool"><span class="tool-ico"><img src="assets/img/tools/threejs.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="tool-name">Three.js</span></li></ul>
+      </div>
+      <div class="tools-row reveal">
+        <div class="tools-cat"><h3>Code</h3><p>What I use to build and publish what I design.</p></div>
+        <ul class="tools-list" aria-label="Code"><li class="tool"><span class="tool-ico"><img src="assets/img/tools/react.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="tool-name">React</span></li><li class="tool"><span class="tool-ico"><img src="assets/img/tools/nodejs.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="tool-name">Node.js</span></li><li class="tool"><span class="tool-ico"><img src="assets/img/tools/javascript.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="tool-name">JavaScript</span></li><li class="tool"><span class="tool-ico"><img src="assets/img/tools/bootstrap.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="tool-name">Bootstrap</span></li><li class="tool"><span class="tool-ico"><img src="assets/img/tools/threejs.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="tool-name">three.js</span></li><li class="tool"><span class="tool-ico"><img src="assets/img/tools/github.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="tool-name">GitHub</span></li></ul>
+      </div>
+      <div class="tools-row reveal">
+        <div class="tools-cat"><h3>AI</h3><p>I use them to explore ideas, draft copy and test options before I commit.</p></div>
+        <ul class="tools-list" aria-label="AI"><li class="tool"><span class="tool-ico"><img src="assets/img/tools/claude.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="tool-name">Claude</span></li><li class="tool"><span class="tool-ico"><img src="assets/img/tools/chatgpt.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="tool-name">ChatGPT</span></li><li class="tool"><span class="tool-ico"><img src="assets/img/tools/gemini.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="tool-name">Gemini</span></li><li class="tool"><span class="tool-ico full"><img src="assets/img/tools/flow.png" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="tool-name">Google Flow</span></li><li class="tool"><span class="tool-ico"><img src="assets/img/tools/deepseek.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="tool-name">DeepSeek</span></li><li class="tool"><span class="tool-ico"><img src="assets/img/tools/grok.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="tool-name">Grok</span></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sky -->
+  <section id="sky" aria-labelledby="sky-title">
+    <div class="wrap">
+      <div class="sky-in">
+        <p class="eyebrow reveal">Take a breath</p>
+        <h2 class="h-lg grad-text reveal d1" id="sky-title" tabindex="-1">Between two projects, look up<span class="pt">.</span></h2>
+        <p class="lead reveal d2">The sky changes with the theme. Click it and see what happens.</p>
+        <a href="#/contact" class="btn btn-grad reveal d3">Start a project</a>
       </div>
     </div>
   </section>
@@ -1762,6 +1861,7 @@ html.perf-lite .hx-photo, html.perf-lite .hx-shadow { will-change: auto; }
         <a href="#/motion">Motion</a>
         <a href="#/experience">Experience</a>
         <a href="#/services">Services</a>
+      <a href="#/tools">Tools</a>
         <a href="#/faq">FAQ</a>
         <a href="#/eva" class="foot-eva-link">Eva</a>
         <a href="#/contact">Contact</a>
@@ -1778,7 +1878,7 @@ html.perf-lite .hx-photo, html.perf-lite .hx-shadow { will-change: auto; }
   </div>
 </footer>
 
-<script src="assets/i18n-data.js"></script>
+<script src="assets/i18n-data.js?v=20261215"></script>
 <script src="assets/i18n.js"></script>
 <script src="assets/process.js"></script>
 <script>
@@ -1844,6 +1944,20 @@ const PROJECTS = [
     live: 'https://www.figma.com/proto/2bu6pIB7qG0ly3kUUF4vJF/C-G---Proposition-2026?page-id=0%3A1&node-id=1943-24133&viewport=2625%2C-4420%2C0.12&t=XthHw6OO5STqNfUu-1&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=126%3A6463',
     liveLabel: 'View prototype',
     gallery: ['chill-groove-1.webp', 'chill-groove-2.webp', 'chill-groove-3.webp', 'chill-groove-4.png']
+  },
+  {
+    group: '3D and architecture', slug: 'villa-fidjrosse', title: 'Villa Fidjrossè', accent: 'Fidjrossè',
+    category: '3D architecture', client: 'Personal project', year: '2026',
+    thumb: 'villa-fidjrosse-thumb.webp', cover: 'villa-fidjrosse-1.webp',
+    desc: 'A proposal for a villa in Fidjrossè, Cotonou, built as a 3D model that I can walk through in the browser. I drew the street front, the entrance courtyard, the garden with its pool and a cutaway of the septic tank, then rendered each view at a different time of day. The dimensions are indicative.',
+    gallery: ['villa-fidjrosse-1.webp', 'villa-fidjrosse-2.webp', 'villa-fidjrosse-3.webp', 'villa-fidjrosse-4.webp']
+  },
+  {
+    group: '3D and architecture', slug: 'domes-lagune', title: 'Domes of the Lagoon', accent: 'Lagoon',
+    category: '3D architecture', client: 'Personal project', year: '2026',
+    thumb: 'domes-lagune-thumb.webp', cover: 'domes-lagune-1.webp',
+    desc: 'A glamping lodge of domes on stilts beside a lagoon, rebuilt from photos of a real site. The model has a bedroom dome, a living room, a kitchen and dining area under thatch, a shower dome, a pool, a jacuzzi and an underground car park with 27 spaces. I built it in three.js and rendered stills and a guided tour.',
+    gallery: ['domes-lagune-1.webp', 'domes-lagune-2.webp', 'domes-lagune-3.webp', 'domes-lagune-4.webp']
   }
 ];
 
@@ -1991,8 +2105,8 @@ const coverStage = p => COVERS[p.slug] ? `
 
 const track = document.getElementById('track');
 // [file, tile background, padding px, wide?]
-const PLOGO = { 'situated-ai': ['logo-ia-situee.svg', 'transparent', 0], lisa: ['logo-lisa.png', '#0b0714', 0], fosso: ['logo-fosso.svg', 'transparent', 0], sodeco: ['logo-sodeco.webp', '#fff', 8, 1], 'nyouz-media': ['logo-nyouz.png', '#fff', 5, 1], greentech: ['logo-greentech.png', '#fff', 8], 'chill-groove': ['logo-chill-groove.png', '#3f0060', 4] };
-const PCOLOR = { 'situated-ai': '#3f8f5f', lisa: '#6d3fd1', fosso: '#2f63d6', sodeco: '#268ba0', 'nyouz-media': '#ff2d3a', greentech: '#4c9854', 'chill-groove': '#7a28be' };
+const PLOGO = { 'situated-ai': ['logo-ia-situee.svg', 'transparent', 0], lisa: ['logo-lisa.png', '#0b0714', 0], fosso: ['logo-fosso.svg', 'transparent', 0], sodeco: ['logo-sodeco.webp', '#fff', 8, 1], 'nyouz-media': ['logo-nyouz.png', '#fff', 5, 1], greentech: ['logo-greentech.png', '#fff', 8], 'chill-groove': ['logo-chill-groove.png', '#3f0060', 4] , 'villa-fidjrosse': ['logo-villa.svg', 'transparent', 0], 'domes-lagune': ['logo-domes.svg', 'transparent', 0]};
+const PCOLOR = { 'situated-ai': '#3f8f5f', lisa: '#6d3fd1', fosso: '#2f63d6', sodeco: '#268ba0', 'nyouz-media': '#ff2d3a', greentech: '#4c9854', 'chill-groove': '#7a28be', 'villa-fidjrosse': '#0e9aa7', 'domes-lagune': '#0b6f86' };
 const pad4 = n => String(n).padStart(4, '0');
 track.innerHTML = PROJECTS.map((p, i) => `
   <article class="pcard" style="--i:${i};--c:${PCOLOR[p.slug] || '#3866f1'}">
@@ -2041,10 +2155,10 @@ let requestStack = () => {};
 (() => {
   const box = document.getElementById('workFilters');
   if (!box) return;
-  const ORDER = ['Product & AI', 'Web design', 'Brand identity', 'Co-design'];
+  const ORDER = ['Product & AI', 'Web design', 'Brand identity', '3D and architecture', 'Co-design'];
   const groups = [...new Set(PROJECTS.map(p => p.group))].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
   const count = g => g === 'all' ? PROJECTS.length : PROJECTS.filter(p => p.group === g).length;
-  const GCOL = { all: '#0b1f4f', 'Product & AI': '#6d3fd1', 'Web design': '#3866f1', 'Brand identity': '#2f9e57', 'Co-design': '#e8912d' };
+  const GCOL = { all: '#0b1f4f', 'Product & AI': '#6d3fd1', 'Web design': '#3866f1', 'Brand identity': '#2f9e57', '3D and architecture': '#0e9aa7', 'Co-design': '#e8912d' };
   box.innerHTML = ['all', ...groups].map((g, i) =>
     `<button type="button" class="wf" data-f="${esc(g)}" style="--g:${GCOL[g] || '#3866f1'}" aria-pressed="${i === 0}">${g === 'all' ? 'All' : esc(g)} <i>${count(g)}</i></button>`).join('')
     + `<a class="wf wf-link" href="#/motion" style="--g:#e5383b">Motion ${arrow}</a>`;
@@ -2330,7 +2444,7 @@ document.addEventListener('click', e => {
 
 /* ---------- Router ---------- */
 // Routes: #/  ·  #/work | #/experience | #/services | #/faq  ·  #/project/<slug>  ·  #/contact
-const SECTIONS = ['work', 'experience', 'services', 'faq'];
+const SECTIONS = ['work', 'experience', 'services', 'tools', 'faq'];
 const parse = hash => {
   const [name, slug] = hash.replace(/^#\/?/, '').split('/');
   if (name === 'project') return PROJECTS.some(p => p.slug === slug) ? { page: 'project', slug } : { page: 'notfound' };
@@ -2340,10 +2454,26 @@ const parse = hash => {
   if (!name || SECTIONS.includes(name)) return { page: 'home', section: name || null };
   return { page: 'notfound' };
 };
-const scrollToSection = (id, behavior) => {
-  const t = document.getElementById(id); if (!t) return;
-  window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 90, behavior });
+/* Eased scroll: duration follows the distance, the target is re-read every frame (sections above change height as they load),
+   and any wheel, touch or key press hands control back to the user at once. */
+let glideId = 0;
+window.__glide = (getTop, behavior) => {
+  cancelAnimationFrame(glideId);
+  if (behavior !== 'smooth') { const jump = () => window.scrollTo({ top: getTop(), behavior: 'instant' }); jump(); requestAnimationFrame(jump); setTimeout(jump, 250); return; }
+  const from = scrollY, t0 = performance.now();
+  const dist = Math.abs(getTop() - from), dur = Math.min(1100, 380 + dist * .22);
+  const stop = () => { cancelAnimationFrame(glideId); ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(n => removeEventListener(n, stop)); };
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(n => addEventListener(n, stop, { passive: true, once: true }));
+  const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const step = now => {
+    const k = Math.min(1, (now - t0) / dur), y = from + (getTop() - from) * ease(k);
+    window.scrollTo({ top: y, behavior: 'instant' });
+    if (k < 1) glideId = requestAnimationFrame(step); else stop();
+  };
+  glideId = requestAnimationFrame(step);
 };
+const sectionTop = id => () => { const t = document.getElementById(id); return t ? t.getBoundingClientRect().top + scrollY - 90 : 0; };
+const scrollToSection = (id, behavior) => { if (document.getElementById(id)) window.__glide(sectionTop(id), behavior); };
 let currentHash = location.hash, currentPage = null;
 
 function route(userInitiated) {
@@ -2398,7 +2528,7 @@ function go(hash) {
     const r = parse(hash);
     setMenu(false);
     if (r.section) scrollToSection(r.section, smooth());
-    else window.scrollTo({ top: 0, behavior: smooth() });
+    else window.__glide(() => 0, smooth());
     return;
   }
   const prev = currentHash;
@@ -2409,7 +2539,7 @@ function go(hash) {
 
 document.addEventListener('click', e => {
   const sc = e.target.closest('[data-scroll]');
-  if (sc) { const t = document.getElementById(sc.dataset.scroll); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 90, behavior: smooth() }); return; }
+  if (sc) { const t = document.getElementById(sc.dataset.scroll); if (t) window.__glide(sectionTop(sc.dataset.scroll), smooth()); return; }
   const skip = e.target.closest('a.skip');
   if (skip) { e.preventDefault(); document.getElementById('main').focus(); return; }
   const a = e.target.closest('a[href^="#/"]');
@@ -2503,9 +2633,10 @@ observe(document.querySelector('footer'));
 <script src="assets/motion.js"></script>
 <script src="assets/hero.js"></script>
 <script src="assets/immersive.js"></script>
-<script src="assets/story.js"></script>
-<script src="assets/universe.js"></script>
-<script src="assets/agents.js"></script>
+<script src="assets/story.js?v=20261217"></script>
+<script src="assets/universe.js?v=20261216"></script>
+<script src="assets/agents.js?v=20261215"></script>
+<script src="assets/mega.js?v=20261215"></script>
 <script>
 /* Button to bring the agents back after the visitor closed them with the cross */
 (()=>{const b=document.getElementById('agentsBtn');if(!b)return;
