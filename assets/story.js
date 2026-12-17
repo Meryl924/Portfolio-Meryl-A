@@ -55,10 +55,11 @@
     if (!onHome()) return;
     const vh = innerHeight, mid = vh * .5;
 
+    const rects = chapters.map(c => c.el.getBoundingClientRect());
     if (hx && !reduce.matches) hx.style.setProperty('--hp', clamp(scrollY / (vh * .85)).toFixed(3));
 
     let idx = 0;
-    chapters.forEach((c, i) => { if (c.el.getBoundingClientRect().top <= mid) idx = i; });
+    rects.forEach((r, i) => { if (r.top <= mid) idx = i; });
     if (idx !== curIdx) {
       const first = curIdx === -1; curIdx = idx;
       chapters.forEach((c, i) => { c.btn.setAttribute('aria-current', String(i === idx)); c.btn.classList.toggle('past', i < idx); });
@@ -68,9 +69,9 @@
     rail.style.setProperty('--sp', clamp(scrollY / Math.max(1, doc.scrollHeight - vh)).toFixed(3));
 
     if (reduce.matches) return;
-    chapters.forEach(c => {
+    chapters.forEach((c, ci) => {
       if (!c.wrap) return;
-      const r = c.el.getBoundingClientRect();
+      const r = rects[ci];
       const ent = clamp((vh - r.top) / (vh * .55));                 // 0 when it touches the bottom, 1 once well inside
       const np = clamp((vh - r.top) / (vh + r.height));              // across the whole pass, for the numeral
       if (c.n) { c.n.style.setProperty('--np', np.toFixed(3)); c.n.style.setProperty('--no', (Math.sin(Math.PI * clamp(np * 1.15)) * .95).toFixed(3)); }

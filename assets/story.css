@@ -17,8 +17,8 @@
 
 /* Scroll-driven hero: the name swells and dissolves, the portrait leans in, the copy lifts away */
 .hx { --hp: 0; }
-.hx-name { scale: calc(1 + var(--hp) * .34); opacity: calc(1 - var(--hp) * .9); filter: blur(calc(var(--hp) * 12px)); transform-origin: 50% 50%; }
-.hx-fig { scale: calc(1 + var(--hp) * .16); transform-origin: 50% 100%; filter: blur(calc(var(--hp) * 3px)); }
+.hx-name { scale: calc(1 + var(--hp) * .34); opacity: calc(1 - var(--hp) * .9); transform-origin: 50% 50%; }
+.hx-fig { scale: calc(1 + var(--hp) * .16); transform-origin: 50% 100%; }
 .hx-copy { translate: 0 calc(var(--hp) * -60px); opacity: calc(1 - var(--hp) * 1.6); }
 .hx-lead, .hx-bdsw { opacity: calc(.78 - var(--hp) * 1.2); }
 .hx .chip, .hx .hero-eva { scale: calc(1 + var(--hp) * .25); opacity: calc(1 - var(--hp) * 1.1); }

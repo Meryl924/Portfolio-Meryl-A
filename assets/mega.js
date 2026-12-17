@@ -41,7 +41,7 @@
   function tickWarp() {
     const v = Math.min(Math.abs(vel), 90);
     const on = !calm && dark() && v > 14;
-    wc.style.opacity = on ? String(clamp((v - 14) / 40, 0, 1) * .9) : '0';
+    wc.style.opacity = on ? String(clamp((v - 14) / 40, 0, 1) * .9) : '0'; wc.style.visibility = on ? 'visible' : 'hidden';
     if (!on) { if (wc.dataset.dirty) { wg.clearRect(0, 0, innerWidth, innerHeight); wc.dataset.dirty = ''; } return; }
     wc.dataset.dirty = '1';
     const w = innerWidth, h = innerHeight, cx = w / 2, cy = h / 2, R = Math.hypot(cx, cy);
